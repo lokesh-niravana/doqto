@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/models/organization.dart';
+import '../utils/keyboard_guard.dart';
 import '../../state/auth_state.dart';
 import '../../data/services/auth_broker.dart';
 import '../../ui/screens/auth/otp_screen.dart';
@@ -182,6 +183,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.splash,
+    // The keyboard never outlives the screen that opened it (see
+    // KeyboardGuard). Each shell branch below carries one too.
+    observers: [KeyboardGuard()],
     // A link the app has no screen for (an old deep link, a mistyped URL)
     // goes back through the splash, which routes by sign-in state, instead
     // of go_router's bare "Page Not Found" page with no way out.
@@ -297,6 +301,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // of the way while you are reading and typing.
           StatefulShellBranch(
             navigatorKey: _chatsNavKey,
+            observers: [KeyboardGuard()],
             routes: [
               GoRoute(
                 path: AppRoutes.chats,
@@ -307,6 +312,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Branch 1 — Network.
           StatefulShellBranch(
             navigatorKey: _networkNavKey,
+            observers: [KeyboardGuard()],
             routes: [
               GoRoute(
                 path: AppRoutes.network,
@@ -330,6 +336,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // the shell, like a chat.
           StatefulShellBranch(
             navigatorKey: _groupsNavKey,
+            observers: [KeyboardGuard()],
             routes: [
               GoRoute(
                 path: AppRoutes.groups,
@@ -340,6 +347,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Branch 3 — My Org.
           StatefulShellBranch(
             navigatorKey: _myOrgNavKey,
+            observers: [KeyboardGuard()],
             routes: [
               GoRoute(
                 path: AppRoutes.myOrg,

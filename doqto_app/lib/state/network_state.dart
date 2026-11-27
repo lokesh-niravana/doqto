@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/di/providers.dart';
 import '../core/enums/app_enums.dart';
+import '../data/api/api_client.dart';
 import '../data/api/websocket_client.dart';
 import '../data/models/network_profile.dart';
 import '../data/repositories/network_repository.dart';
@@ -506,7 +507,14 @@ class SentInvitationsNotifier extends AsyncNotifier<List<Invitation>> {
   /// profile (if open) flips to Pending. Throws on failure for the row's
   /// rollback + haptic.
   Future<void> send(String userId) async {
-    await ref.read(networkRepositoryProvider).sendInvitation(userId);
+    try {
+      await ref.read(networkRepositoryProvider).sendInvitation(userId);
+    } on ApiException catch (e) {
+      // A request to this person already exists (sent from another screen
+      // or device, or the card was stale): that is the state we wanted, so
+      // the row reads Pending and the suggestion goes, instead of an error.
+      if (e.detail != 'invitation_exists') rethrow;
+    }
     _patchRelationship(ref, userId, RelationshipState.pendingOutgoing);
     ref.read(suggestionsProvider.notifier).removeUser(userId);
     await refresh();

@@ -168,6 +168,7 @@ class SuggestionsScreen extends ConsumerWidget {
                   ),
                   itemCount: people.length,
                   itemBuilder: (_, i) => Padding(
+                    key: ValueKey('suggestion-${people[i].id}'),
                     padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.screenHorizontal),
                     child: SuggestionRow(person: people[i]),

@@ -380,8 +380,13 @@ class _SuggestionsPreview extends StatelessWidget {
                 left: AppSpacing.xs, bottom: AppSpacing.sm),
             child: Semantics(header: true, child: Text('RECOMMENDED FOR YOU', style: AppText.label)),
           ),
+          // Keyed by person: when a card leaves (request sent, hidden) the
+          // rows below move up and must not inherit the old row's state.
           for (final (i, p) in suggestions.take(previewCount).indexed)
-            FadeSlideIn.staggered(i, SuggestionRow(person: p)),
+            FadeSlideIn.staggered(
+              i,
+              SuggestionRow(key: ValueKey('suggestion-${p.id}'), person: p),
+            ),
           if (suggestions.length > previewCount) ...[
             const SizedBox(height: AppSpacing.xs),
             _SeeAllButton(

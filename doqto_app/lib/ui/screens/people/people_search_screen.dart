@@ -177,6 +177,7 @@ class _ResultsListState extends ConsumerState<_ResultsList> {
             return FadeSlideIn.staggered(
               i,
               PersonCardRow(
+                key: ValueKey('person-${p.id}'),
                 person: p,
                 onTap: open,
                 trailing: p.degree == ConnectionDegree.first
@@ -188,6 +189,7 @@ class _ResultsListState extends ConsumerState<_ResultsList> {
           return FadeSlideIn.staggered(
             i,
             Column(
+              key: ValueKey('person-${p.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
                 PersonCardRow(

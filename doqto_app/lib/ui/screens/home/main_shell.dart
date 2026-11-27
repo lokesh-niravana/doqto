@@ -10,6 +10,7 @@ import '../../../core/tokens/colors.dart';
 import '../../../core/tokens/motion.dart';
 import '../../../core/tokens/radii.dart';
 import '../../../core/tokens/typography.dart';
+import '../../../core/utils/keyboard_guard.dart';
 import '../../../state/chat_state.dart';
 import '../../../state/network_state.dart';
 import '../../widgets/app_pressable.dart';
@@ -119,6 +120,9 @@ class _FrostedNavBar extends ConsumerWidget {
   const _FrostedNavBar({required this.navigationShell});
 
   void _go(int branch) {
+    // A field focused in the tab we are leaving would keep the keyboard up
+    // over the new tab (the old branch stays mounted, offstage).
+    dismissKeyboard();
     // initialLocation:true resets a re-tapped tab to its root; a hop to a new
     // tab restores that branch's saved stack.
     navigationShell.goBranch(

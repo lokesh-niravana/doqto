@@ -5,15 +5,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:doqto_app/core/constants/strings.dart';
 import 'package:doqto_app/core/di/providers.dart';
 import 'package:doqto_app/core/tokens/colors.dart';
+import 'package:doqto_app/core/enums/app_enums.dart';
 import 'package:doqto_app/data/api/api_client.dart';
 import 'package:doqto_app/data/models/conversation.dart';
 import 'package:doqto_app/data/models/conversation_prefs.dart';
 import 'package:doqto_app/data/models/message.dart';
+import 'package:doqto_app/data/models/network_profile.dart';
 import 'package:doqto_app/data/models/presence.dart';
 import 'package:doqto_app/data/models/user.dart';
 import 'package:doqto_app/data/repositories/chat_repository.dart';
 import 'package:doqto_app/data/services/chat_cache.dart';
 import 'package:doqto_app/state/auth_state.dart';
+import 'package:doqto_app/state/network_state.dart';
 import 'package:doqto_app/state/presence_state.dart';
 import 'package:doqto_app/state/realtime_state.dart';
 import 'package:doqto_app/ui/screens/chat/chat_details_screen.dart';
@@ -33,6 +36,7 @@ Conversation _conv(
   int unread = 0,
   Map<String, dynamic>? prefs,
   String lastAt = '2026-11-08T10:00:00Z',
+  String? preview,
 }) =>
     Conversation.fromJson({
       'id': id,
@@ -43,7 +47,7 @@ Conversation _conv(
       'created_at': '2026-11-01T00:00:00Z',
       'updated_at': lastAt,
       'last_message_at': lastAt,
-      'last_message_preview': 'last line in $name',
+      'last_message_preview': preview ?? 'last line in $name',
       'last_message_type': 'text',
       'last_message_sender_id': 'peer-$id',
       'unread_count': unread,
@@ -135,6 +139,28 @@ class _Auth extends AuthNotifier {
       );
 }
 
+const _friendId = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed';
+const _strangerId = '6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b';
+
+/// A connection in another org: not in any org member list.
+class _Conns extends ConnectionsNotifier {
+  @override
+  Future<List<PersonCard>> build() async => const [
+        PersonCard(
+          id: _friendId,
+          fullName: 'Dr Friend',
+          headline: null,
+          specialty: null,
+          locationLabel: null,
+          avatarColor: null,
+          avatarUrl: null,
+          avatarPresignedUrl: null,
+          degree: ConnectionDegree.first,
+          mutualCount: 0,
+        ),
+      ];
+}
+
 /// No presence fetches in a widget test.
 class _NoPresence extends PresenceNotifier {
   @override
@@ -155,6 +181,7 @@ Widget app() => ProviderScope(
         chatCacheProvider.overrideWithValue(cache),
         authProvider.overrideWith(_Auth.new),
         presenceProvider.overrideWith(_NoPresence.new),
+        connectionsProvider.overrideWith(_Conns.new),
         realtimeRefreshDebounceProvider.overrideWithValue(Duration.zero),
       ],
       child: const MaterialApp(home: ChatListScreen()),
@@ -348,6 +375,22 @@ void main() {
     expect((span.children![0] as TextSpan).text, Strings.chatDraftPrefix);
     expect((span.children![1] as TextSpan).text, 'Will send this later');
     expect(find.text('last line in Newest Peer'), findsNothing);
+  });
+
+  testWidgets('mentions read as names in the preview and the draft, never ids', (tester) async {
+    repo.convs = [
+      _conv('g', 'Rounds Group',
+          type: 'group', preview: '@[$_friendId] can you review? cc @[$_strangerId]'),
+      _conv('n', 'Newest Peer', lastAt: '2026-11-07T10:00:00Z'),
+    ];
+    cache.drafts_['n'] = 'ask @[$_friendId] tomorrow';
+    await open(tester);
+
+    expect(find.textContaining('@Dr Friend can you review? cc @someone'), findsOneWidget);
+    final rich = tester.widget<Text>(find.byKey(const ValueKey('chat-draft-n')));
+    final span = rich.textSpan! as TextSpan;
+    expect((span.children![1] as TextSpan).text, 'ask @Dr Friend tomorrow');
+    expect(find.textContaining('@['), findsNothing);
   });
 
   testWidgets('long-press multi-select: Pin, Mute, Archive, Mark unread, Delete', (tester) async {

@@ -268,6 +268,20 @@ async def test_mentions_validated_stored_and_pushed_without_content(
     assert r.status_code == 422 and r.json()["detail"] == "mention_not_member"
 
 
+async def test_chat_list_preview_shows_mentioned_names_not_ids(client, db):
+    owner = await helpers.create_user(db, full_name="Dr Owner")
+    carol = await helpers.create_user(db, full_name="Dr Carol")
+    group = await _group(client, db, owner, [carol])
+    owner_h = await helpers.auth_headers(owner.id)
+    await _send(client, group.conversation_id, owner_h, f"@[{carol.id}] can you review?")
+
+    for who in (owner, carol):
+        r = await client.get(CONVS, headers=await helpers.auth_headers(who.id))
+        assert r.status_code == 200, r.text
+        row = next(c for c in r.json() if c["id"] == str(group.conversation_id))
+        assert row["last_message_preview"] == "@Dr Carol can you review?"
+
+
 # --------------------------------------------------------------------------- #
 # B. Forward
 # --------------------------------------------------------------------------- #

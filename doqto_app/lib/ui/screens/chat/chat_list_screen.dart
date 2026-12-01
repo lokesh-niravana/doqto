@@ -12,13 +12,16 @@ import '../../../core/tokens/radii.dart';
 import '../../../core/tokens/spacing.dart';
 import '../../../core/tokens/typography.dart';
 import '../../../core/utils/chat_list_filters.dart';
+import '../../../core/utils/rich_text.dart';
 import '../../../core/utils/datetime_format.dart';
 import '../../../core/utils/error_messages.dart';
 import '../../../data/models/conversation.dart';
 import '../../../data/models/conversation_prefs.dart';
+import '../../../data/models/network_profile.dart';
 import '../../../data/models/organization.dart';
 import '../../../state/auth_state.dart';
 import '../../../state/chat_state.dart';
+import '../../../state/network_state.dart';
 import '../../../state/org_state.dart';
 import '../../../state/presence_state.dart';
 import '../../widgets/app_chip.dart';
@@ -1111,7 +1114,21 @@ class _ChatRow extends ConsumerWidget {
     return null;
   }
 
-  String _previewText() {
+  /// Name for an @mentioned id from the people already loaded (colleagues,
+  /// then connections); null → "@someone". The server resolves mentions in
+  /// last_message_preview itself; this covers drafts (stored as wire text)
+  /// and any older server.
+  String? _mentionName(String id, List<PersonCard> connections) {
+    for (final m in orgMembers) {
+      if (m.id.toLowerCase() == id) return m.fullName;
+    }
+    for (final p in connections) {
+      if (p.id.toLowerCase() == id) return p.fullName;
+    }
+    return null;
+  }
+
+  String _previewText(String? Function(String id) nameFor) {
     final c = conversation;
     final senderId = c.lastMessageSenderId;
     final isMine = senderId != null && senderId == meId;
@@ -1120,7 +1137,7 @@ class _ChatRow extends ConsumerWidget {
     String body;
     switch (type) {
       case MessageType.text:
-        body = c.lastMessagePreview ?? '';
+        body = resolveMentionTokens(c.lastMessagePreview ?? '', nameFor);
         break;
       case MessageType.voiceNote:
         body = '🎙 Voice note';
@@ -1141,7 +1158,7 @@ class _ChatRow extends ConsumerWidget {
         return c.lastMessagePreview ?? '';
       case MessageType.unknown:
         // Tolerant fallback (A5): render like text, never crash.
-        body = c.lastMessagePreview ?? '';
+        body = resolveMentionTokens(c.lastMessagePreview ?? '', nameFor);
         break;
     }
     if (body.isEmpty) return 'Tap to start chatting';
@@ -1175,7 +1192,10 @@ class _ChatRow extends ConsumerWidget {
         : hasMsg
         ? AppText.caption.copyWith(color: AppColors.textSecondary)
         : AppText.caption.copyWith(fontStyle: FontStyle.italic);
-    final draftText = draft?.trim();
+    final connections = ref.watch(connectionsProvider).valueOrNull ?? const <PersonCard>[];
+    String? nameFor(String id) => _mentionName(id, connections);
+    final draftText =
+        draft == null ? null : resolveMentionTokens(draft!, nameFor).trim();
     // Brand teal is 4.36:1 on the pale-teal fill of a selected row; the
     // badge teal is 5.53:1 there.
     final accent = isSelected ? AppColors.tealBadgeText : AppColors.medBlue;
@@ -1218,7 +1238,7 @@ class _ChatRow extends ConsumerWidget {
       );
     } else {
       subtitle = Text(
-        _previewText(),
+        _previewText(nameFor),
         style: previewStyle,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

@@ -311,11 +311,15 @@ class RelationshipService:
     # -- cache maintenance (called by connection_service on edge changes) - #
     @staticmethod
     async def add_edge_cache(a: UUID, b: UUID) -> None:
+        """Called after the new Connection rows are committed. Drop both
+        first-degree sets so the next read rebuilds them from Postgres.
+
+        Never SADD here: on a cold (expired) key that creates a set holding
+        only the new edge plus the "materialised" sentinel, and for the next
+        24h every older connection reads as "not connected" (group invites
+        403'd with not_invitable for connected doctors in another org)."""
         redis = await get_redis()
-        await redis.sadd(first_degree_key(a), _FD_SENTINEL, str(b))
-        await redis.expire(first_degree_key(a), NET_FD_TTL_SECONDS)
-        await redis.sadd(first_degree_key(b), _FD_SENTINEL, str(a))
-        await redis.expire(first_degree_key(b), NET_FD_TTL_SECONDS)
+        await redis.delete(first_degree_key(a), first_degree_key(b))
         await RelationshipService.invalidate_second_degree(a, b)
 
     @staticmethod

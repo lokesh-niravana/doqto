@@ -448,3 +448,30 @@ async def _add_members_directly(db, group: Group, users) -> None:
     )
     group.member_count = int(n or 0)
     await db.commit()
+
+
+# ------------------------------------------- cross-org connection invite
+async def test_connected_doctor_in_another_org_is_invitable_after_new_edge(db, client):
+    """Regression: a new connection formed while the owner's first-degree
+    cache was cold used to SADD a set holding only that edge, so every older
+    connection read as a stranger for 24h and the invite 403'd."""
+    from app.services.relationship_service import RelationshipService
+
+    org_a = await helpers.create_org(db)
+    org_b = await helpers.create_org(db)
+    owner = await _mk_user(db, "Dr Owner")
+    friend = await _mk_user(db, "Dr Friend")
+    newer = await _mk_user(db, "Dr Newer")
+    await helpers.add_org_member(db, org_a, owner)
+    await helpers.add_org_member(db, org_b, friend)
+    await helpers.connect_users(db, owner, friend)
+    await helpers.connect_users(db, owner, newer)
+    await RelationshipService.add_edge_cache(owner.id, newer.id)
+
+    owner_h = await _headers(owner)
+    gid = (await _create_group(client, owner_h, org_id=str(org_a.id)))["id"]
+    inv = await client.post(
+        f"/api/v1/groups/{gid}/invites", json={"user_id": str(friend.id)}, headers=owner_h
+    )
+    assert inv.status_code == 201, inv.text
+    assert inv.json()["state"] == "pending"

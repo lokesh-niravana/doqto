@@ -1,144 +1,100 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
-import { NAV_LINKS } from "@/lib/constants";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { NAV_LINKS, SECTION_IDS } from "@/lib/constants";
 import Logo from "@/components/ui/Logo";
 
+type LenisLike = { stop: () => void; start: () => void };
+const lenis = () => (window as unknown as { lenis?: LenisLike }).lenis;
+
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (href: string) => {
-    setMobileOpen(false);
-    const id = href.replace("#", "");
-    const lenis = (window as unknown as { lenis?: { scrollTo: (target: string, options?: Record<string, unknown>) => void } }).lenis;
-    if (lenis) {
-      lenis.scrollTo(`#${id}`, { offset: -96, duration: 1.2 });
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  // The open menu owns the page: scroll stops, Escape closes it and focus
+  // goes back to the button that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const main = document.querySelector("main");
+    main?.setAttribute("inert", "");
+    lenis()?.stop();
+    document.documentElement.style.overflow = "hidden";
+    sheetRef.current?.querySelector("a")?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      main?.removeAttribute("inert");
+      lenis()?.start();
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <>
-      {/* Floating pill nav — Superpower pattern */}
-      <nav className="fixed top-4 left-0 right-0 z-50 px-4">
-        <div
-          className={cn(
-            "mx-auto flex items-center justify-between gap-4 rounded-full pl-4 pr-2 py-2 transition-all duration-500",
-            scrolled
-              ? "max-w-3xl bg-card/85 navbar-glass border border-line shadow-lg shadow-ink/5"
-              : "max-w-6xl bg-transparent border border-transparent"
-          )}
-        >
-          <button onClick={() => scrollTo("#hero")} className="flex items-center gap-2 cursor-pointer">
-            <Logo size="sm" />
-            <span
-              className={cn(
-                "font-display text-xl transition-colors duration-500",
-                scrolled ? "text-ink" : "text-cream"
-              )}
-            >
-              Doqto
-            </span>
-          </button>
+    <header>
+      <nav className="nav" aria-label="Primary" data-scrolled={scrolled}>
+        <div className="wrap nav__row">
+          <Link href="/" className="nav__brand" aria-label="Doqto, home">
+            <Logo />
+            Doqto
+          </Link>
 
-          <div className="hidden md:flex items-center gap-7">
+          <div className="nav__links">
             {NAV_LINKS.map((link) => (
-              <button
+              <Link
                 key={link.href}
-                onClick={() => scrollTo(link.href)}
-                className={cn(
-                  "text-sm transition-colors duration-500 cursor-pointer",
-                  scrolled
-                    ? "text-ink-soft hover:text-ink"
-                    : "text-cream/85 hover:text-cream"
-                )}
+                href={link.href}
+                className="link"
+                aria-current={pathname === link.href ? "page" : undefined}
               >
                 {link.label}
-              </button>
+              </Link>
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="nav__end">
+            <Link href={`/#${SECTION_IDS.download}`} className="btn btn--small">
+              Get the app
+            </Link>
             <button
-              onClick={() => scrollTo("#join-waitlist")}
-              className={cn(
-                "group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-500 cursor-pointer",
-                scrolled
-                  ? "bg-ink text-cream hover:bg-primary-dark"
-                  : "bg-cream text-ink hover:bg-white"
-              )}
+              ref={toggleRef}
+              type="button"
+              className="nav__toggle"
+              aria-expanded={open}
+              aria-controls="nav-sheet"
+              onClick={() => setOpen((v) => !v)}
             >
-              Join the waitlist
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              {open ? "Close" : "Menu"}
             </button>
           </div>
-
-          <button
-            className="md:hidden p-2 cursor-pointer"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          >
-            {mobileOpen ? (
-              <X className="w-6 h-6 text-ink" />
-            ) : (
-              <Menu className={cn("w-6 h-6 transition-colors duration-500", scrolled ? "text-ink" : "text-cream")} />
-            )}
-          </button>
         </div>
       </nav>
 
-      {/* Mobile drawer */}
-      <div
-        className={cn(
-          "fixed inset-0 z-40 md:hidden transition-all duration-300",
-          mobileOpen ? "visible" : "invisible"
-        )}
-      >
-        <div
-          className={cn(
-            "absolute inset-0 bg-ink/20 backdrop-blur-sm transition-opacity duration-300",
-            mobileOpen ? "opacity-100" : "opacity-0"
-          )}
-          onClick={() => setMobileOpen(false)}
-        />
-        <div
-          className={cn(
-            "absolute top-20 right-4 left-4 bg-card rounded-3xl border border-line shadow-2xl p-6 transition-all duration-300",
-            mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"
-          )}
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => scrollTo(link.href)}
-                className="text-left px-4 py-3 text-ink font-medium rounded-xl hover:bg-cream transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
-            <div className="mt-4 pt-4 border-t border-line">
-              <button
-                onClick={() => scrollTo("#join-waitlist")}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 font-medium text-cream cursor-pointer"
-              >
-                Join the waitlist
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
+      <div id="nav-sheet" ref={sheetRef} className="nav__sheet" hidden={!open}>
+        {NAV_LINKS.map((link) => (
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+            {link.label}
+          </Link>
+        ))}
       </div>
-    </>
+    </header>
   );
 }

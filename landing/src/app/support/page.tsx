@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/support" },
   title: "Support | Doqto",
   description:
     "How to reach the Doqto team, and answers to the most common questions about signing in, NPI verification, notifications and your account.",

@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/baa" },
   title: "Business Associate Agreement | Doqto",
   description:
     "Business Associate Agreement (BAA) for Doqto — HIPAA-compliant terms governing the handling of Protected Health Information.",

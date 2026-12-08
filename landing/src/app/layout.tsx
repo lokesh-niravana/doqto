@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -18,7 +19,11 @@ const instrument = Instrument_Sans({
   display: "swap",
 });
 
+// No alternates.canonical here: every page inherits root metadata, so a
+// canonical set here would point every page at the homepage. Each page
+// declares its own.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Doqto — Secure Healthcare Messaging",
   description:
     "HIPAA-compliant messaging platform, encrypted in transit and at rest, with voice messaging and organization management. Built for healthcare teams.",

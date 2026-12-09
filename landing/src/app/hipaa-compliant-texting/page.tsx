@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 const PATH = "/hipaa-compliant-texting";
 const TITLE = "HIPAA-Compliant Texting: What the Rules Actually Require";
 const DESCRIPTION =
-  "Can clinicians text patient information under HIPAA? What the Security Rule asks of a messaging app, why SMS and consumer apps fall short, and a checklist for choosing one.";
+  "Can clinicians text patient information under HIPAA? What a HIPAA compliant texting app must do, why SMS falls short, and a checklist for choosing one.";
 const UPDATED = "2026-12-09";
 
 export const metadata: Metadata = {
@@ -98,8 +98,9 @@ export default function HipaaTextingGuide() {
               ordinary SMS, iMessage, WhatsApp and similar consumer apps were
               not built for protected health information (PHI), and their
               makers do not sign BAAs for them. That is why
-              &ldquo;HIPAA-compliant texting&rdquo; in practice means a secure
-              messaging app that the organisation controls.
+              &ldquo;HIPAA-compliant texting&rdquo; in practice means a HIPAA
+              compliant texting app: a secure messaging app that the
+              organisation controls, built to handle patient data.
             </p>
           </section>
 
@@ -130,6 +131,28 @@ export default function HipaaTextingGuide() {
               The technical safeguards in 45 CFR §164.312 map neatly onto a
               messaging tool:
             </p>
+            <figure className="mb-6">
+              <picture>
+                <source
+                  media="(max-width: 640px)"
+                  srcSet="/guides/hipaa-texting-safeguards-mobile.svg"
+                  width={360}
+                  height={600}
+                />
+                <img
+                src="/guides/hipaa-texting-safeguards.svg"
+                width={760}
+                height={420}
+                loading="lazy"
+                alt="Diagram of a message travelling encrypted from one clinician's phone to another's, surrounded by the five HIPAA Security Rule technical safeguards (access control, authentication, audit controls, integrity and transmission security), all under a Business Associate Agreement with the app vendor."
+                className="w-full h-auto rounded-2xl"
+              />
+              </picture>
+              <figcaption className="text-sm text-ink-soft mt-2">
+                The five technical safeguards a HIPAA compliant texting app has
+                to meet, under a signed BAA.
+              </figcaption>
+            </figure>
             <ul className={ul}>
               <li>
                 <span className={b}>Access control</span> (§164.312(a)): every
@@ -160,10 +183,10 @@ export default function HipaaTextingGuide() {
               &ldquo;Addressable&rdquo; is often misread as optional. It is
               not: an organisation must implement the safeguard, or document
               why it is not reasonable and what equivalent measure it uses
-              instead. For a phone app carrying PHI over the internet, it is
-              hard to justify anything other than encryption in transit and
+              instead. A phone app carries PHI over the internet. For that, it
+              is hard to justify anything less than encryption in transit and
               at rest. HHS has also proposed making encryption a firm
-              requirement (proposed rule, January 2025), so check whether that
+              requirement (proposed rule, January 2025). Check whether that
               change has been finalised when you review your policies.
             </p>
           </section>
@@ -196,7 +219,8 @@ export default function HipaaTextingGuide() {
             <h2 className={h2}>Why regular texting and consumer apps fall short</h2>
             <ul className={ul}>
               <li>
-                <span className={b}>SMS</span> is not encrypted end to end,
+                <span className={b}>SMS</span>, the standard text messages
+                every phone sends, is not encrypted end to end,
                 passes through and is stored by carriers, and sits in plain
                 view in the phone&apos;s messages app and its backups. There is
                 no audit trail and no way to pull a message back from a lost
@@ -220,7 +244,11 @@ export default function HipaaTextingGuide() {
           </section>
 
           <section className="mb-10">
-            <h2 className={h2}>A checklist for choosing a secure messaging app</h2>
+            <h2 className={h2}>What to look for in a HIPAA compliant texting app</h2>
+            <p className={p}>
+              Use this checklist to compare tools that promise HIPAA compliant
+              text messages for healthcare communication:
+            </p>
             <ul className={ul}>
               <li>The vendor signs a BAA before you send any PHI.</li>
               <li>Messages are encrypted in transit and at rest.</li>
@@ -238,7 +266,8 @@ export default function HipaaTextingGuide() {
                 holds when needed.
               </li>
               <li>
-                Notifications on the lock screen do not show message content.
+                Notifications on the lock screen do not show message content or
+                patient data.
               </li>
               <li>
                 The app can be locked behind the device&apos;s passcode or
@@ -257,7 +286,8 @@ export default function HipaaTextingGuide() {
               No app makes an organisation HIPAA compliant on its own. The
               Security Rule also expects a risk analysis, written policies and
               workforce training. For texting, that usually means a short
-              policy covering which tool is approved, what may be sent
+              policy on how staff securely text each other: which tool is
+              approved, what may be sent
               (minimum necessary), device passcodes, what to do when a phone
               is lost, and removing access when someone leaves.
             </p>

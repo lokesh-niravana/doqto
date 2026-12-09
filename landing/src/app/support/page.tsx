@@ -56,6 +56,91 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "I lost my phone or got a new one.",
+    a: (
+      <>
+        Install Doqto on the new phone and sign in with the same number; if
+        two-step verification is on, you will also enter your PIN. Then, on any
+        phone where you are still signed in, open <span className="text-ink">Settings</span>,{" "}
+        <span className="text-ink">Account</span>, <span className="text-ink">Linked devices</span> and sign out
+        the lost one. The next time it connects, Doqto erases its messages and
+        media from that phone. If you have no other signed-in device, email us
+        and we will sign it out for you.
+      </>
+    ),
+  },
+  {
+    q: "I changed my phone number.",
+    a: (
+      <>
+        Open <span className="text-ink">Settings</span>, <span className="text-ink">Account</span>,{" "}
+        <span className="text-ink">Change number</span> while you are signed in, and
+        verify the new number by SMS. It cannot already belong to another
+        Doqto account. Your chats, connections and organizations stay with
+        you.
+      </>
+    ),
+  },
+  {
+    q: "How can I add extra protection to my account?",
+    a: (
+      <>
+        Turn on <span className="text-ink">Two-step verification</span> under{" "}
+        <span className="text-ink">Settings</span>, <span className="text-ink">Account</span> to require a PIN
+        whenever your number is used to sign in on a new device. Turn on{" "}
+        <span className="text-ink">App lock</span> under <span className="text-ink">Settings</span> to ask for
+        Face ID, Touch ID or your passcode each time you come back to the app.
+      </>
+    ),
+  },
+  {
+    q: "Why can't I copy text or take screenshots in some chats?",
+    a: (
+      <>
+        Your organization&apos;s administrators set policies for its chats,
+        including copying, screenshots, saving media and forwarding outside
+        the organization. You can see them under{" "}
+        <span className="text-ink">My Org</span>; ask an administrator if one needs changing.
+      </>
+    ),
+  },
+  {
+    q: "How do disappearing messages work?",
+    a: (
+      <>
+        Each chat can delete messages automatically after 24 hours, 7 days or
+        30 days, or keep them. Set it in the chat&apos;s info screen, or choose
+        a default for new chats under <span className="text-ink">Settings</span>,{" "}
+        <span className="text-ink">Privacy</span>. Your organization may set a default for its
+        group chats, and its retention rules and legal holds still apply.
+      </>
+    ),
+  },
+  {
+    q: "How do I get a copy of my account information?",
+    a: (
+      <>
+        Open <span className="text-ink">Settings</span>, <span className="text-ink">Account</span>,{" "}
+        <span className="text-ink">Request account info</span>. You get a download of your
+        profile, settings, organizations, connections and groups. It does not
+        include messages.
+      </>
+    ),
+  },
+  {
+    q: "Does Doqto cost anything?",
+    a: (
+      <>
+        Doqto is free for verified physicians. For a Business Associate
+        Agreement or to set up your organization, email{" "}
+        <a href="mailto:compliance@doqto.ai" className="text-primary">
+          compliance@doqto.ai
+        </a>
+        .
+      </>
+    ),
+  },
+  {
     q: "How do I report a message or block someone?",
     a: (
       <>

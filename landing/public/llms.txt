@@ -1,0 +1,29 @@
+# Doqto
+
+> Doqto is a HIPAA-compliant messaging app for physicians and healthcare teams, on iPhone and Android. Doctors message colleagues, share cases and send voice notes, encrypted in transit and at rest. It is free for verified physicians. Doqto is made by DOQTO LLC in Leawood, Kansas, USA.
+
+Key facts:
+
+- Who it is for: physicians (verified against the US NPPES NPI registry), and the clinics, hospitals and health networks they work in.
+- What it does: real-time and voice messaging with transcription, groups, organization management with departments and roles, scheduled messages.
+- Security: AES-256-GCM encryption at rest, TLS 1.2+ in transit, audit logging, configurable retention, and a Business Associate Agreement (BAA) for HIPAA. Messages are not end-to-end encrypted.
+- Price: free for verified physicians.
+- Download: [App Store](https://apps.apple.com/app/id6823733882), [Google Play](https://play.google.com/store/apps/details?id=com.doqto.app)
+
+## Pages
+
+- [Home](https://www.doqto.ai/): what Doqto does and who it is for
+- [HIPAA Compliance](https://www.doqto.ai/hipaa): safeguards in place today and what is still in progress
+- [Support](https://www.doqto.ai/support): contact details and answers about sign-in, NPI verification and notifications
+- [Delete your account](https://www.doqto.ai/delete-account): how to delete an account and what is kept
+
+## Legal
+
+- [Privacy Policy](https://www.doqto.ai/privacy)
+- [Terms of Service](https://www.doqto.ai/terms)
+- [Business Associate Agreement](https://www.doqto.ai/baa)
+
+## Contact
+
+- Support: support@doqto.ai
+- Privacy and data requests: privacy@doqto.ai

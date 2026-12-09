@@ -32,6 +32,9 @@
 
 html {
   scroll-behavior: auto;
+  /* Arriving at /#section from another page: clear the floating navbar,
+     matching the -96px offset the in-page smooth scroll uses. */
+  scroll-padding-top: 96px;
 }
 
 body {

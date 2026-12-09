@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -9,6 +10,7 @@ import Logo from "@/components/ui/Logo";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const onHome = usePathname() === "/";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -27,6 +29,16 @@ export default function Navbar() {
     }
   };
 
+  // Every item is a real link to /#section, so it works from any page and
+  // crawlers see links back to the homepage. On the homepage itself the
+  // click is intercepted for the smooth scroll.
+  const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (!onHome) return;
+    e.preventDefault();
+    scrollTo(href);
+  };
+
   return (
     <>
       {/* Floating pill nav — Superpower pattern */}
@@ -39,7 +51,7 @@ export default function Navbar() {
               : "max-w-6xl bg-transparent border border-transparent"
           )}
         >
-          <button onClick={() => scrollTo("#hero")} className="flex items-center gap-2 cursor-pointer">
+          <a href="/" onClick={(e) => go(e, "#hero")} className="flex items-center gap-2 cursor-pointer">
             <Logo size="sm" />
             <span
               className={cn(
@@ -49,26 +61,28 @@ export default function Navbar() {
             >
               Doqto
             </span>
-          </button>
+          </a>
 
           <div className="hidden md:flex items-center gap-7">
             {NAV_LINKS.map((link) => (
-              <button
+              <a
                 key={link.href}
-                onClick={() => scrollTo(link.href)}
+                href={`/${link.href}`}
+                onClick={(e) => go(e, link.href)}
                 className={cn(
                   "text-sm transition-colors duration-500 cursor-pointer",
                   "text-ink-soft hover:text-ink"
                 )}
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </div>
 
           <div className="hidden md:block">
-            <button
-              onClick={() => scrollTo("#join-waitlist")}
+            <a
+              href="/#join-waitlist"
+              onClick={(e) => go(e, "#join-waitlist")}
               className={cn(
                 "group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-500 cursor-pointer",
                 "bg-primary text-white hover:bg-primary-dark"
@@ -76,7 +90,7 @@ export default function Navbar() {
             >
               Join the waitlist
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
+            </a>
           </div>
 
           <button
@@ -115,22 +129,24 @@ export default function Navbar() {
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
-              <button
+              <a
                 key={link.href}
-                onClick={() => scrollTo(link.href)}
+                href={`/${link.href}`}
+                onClick={(e) => go(e, link.href)}
                 className="text-left px-4 py-3 text-ink font-medium rounded-xl hover:bg-cream transition-colors cursor-pointer"
               >
                 {link.label}
-              </button>
+              </a>
             ))}
             <div className="mt-4 pt-4 border-t border-line">
-              <button
-                onClick={() => scrollTo("#join-waitlist")}
+              <a
+                href="/#join-waitlist"
+                onClick={(e) => go(e, "#join-waitlist")}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-medium text-white cursor-pointer"
               >
                 Join the waitlist
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
         </div>

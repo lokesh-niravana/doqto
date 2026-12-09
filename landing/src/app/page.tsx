@@ -9,15 +9,20 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import FinalCTASection from "@/components/sections/FinalCTASection";
 import Footer from "@/components/layout/Footer";
 import ParticleField from "@/components/effects/ParticleField";
-import type { Metadata } from "next";
 import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+// The homepage canonical is written out below rather than through
+// metadata.alternates: Next.js trims it to https://www.doqto.ai, while every
+// link to the homepage resolves to https://www.doqto.ai/, and crawlers count
+// those as two pages. React hoists the <link> into <head>.
+const CANONICAL = `${SITE_URL}/`;
 
-// Structured data for search engines, on the homepage only. MobileApplication
-// needs `offers` to validate; the app is free for verified physicians.
+// Structured data for search engines, on the homepage only.
+//
+// No MobileApplication node: Google only accepts one with a real
+// aggregateRating or review, and an invented rating breaks its guidelines.
+// Add it back, with offers and the store ratings, once the listings have
+// enough reviews to show.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -25,29 +30,22 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "DOQTO LLC",
-      url: SITE_URL,
+      alternateName: "Doqto",
+      url: `${SITE_URL}/`,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
+      email: "support@doqto.ai",
       sameAs: [
         "https://www.linkedin.com/company/doqto-ai/",
         "https://www.instagram.com/doqto.ai/",
         "https://www.facebook.com/profile.php?id=61596756242591",
+        APP_STORE_URL,
+        PLAY_STORE_URL,
       ],
     },
     {
       "@type": "WebSite",
       name: "Doqto",
-      url: SITE_URL,
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-    {
-      "@type": "MobileApplication",
-      name: "Doqto",
-      applicationCategory: "MedicalApplication",
-      operatingSystem: "iOS, Android",
-      description:
-        "HIPAA-compliant messaging platform, encrypted in transit and at rest, with voice messaging and organization management. Built for healthcare teams.",
-      installUrl: [APP_STORE_URL, PLAY_STORE_URL],
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      url: `${SITE_URL}/`,
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
@@ -57,6 +55,7 @@ export default function Home() {
   return (
     <>
       <ParticleField />
+      <link rel="canonical" href={CANONICAL} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

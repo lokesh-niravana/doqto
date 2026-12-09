@@ -4,15 +4,16 @@ import Logo from "@/components/ui/Logo";
 
 const footerLinks = {
   product: [
-    { label: "Features", href: `#${SECTION_IDS.features}` },
-    { label: "Security", href: `#${SECTION_IDS.security}` },
-    { label: "How It Works", href: `#${SECTION_IDS.howItWorks}` },
+    { label: "Features", href: `/#${SECTION_IDS.features}` },
+    { label: "Security", href: `/#${SECTION_IDS.security}` },
+    { label: "How It Works", href: `/#${SECTION_IDS.howItWorks}` },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
     { label: "BAA", href: "/baa" },
     { label: "HIPAA Compliance", href: "/hipaa" },
+    { label: "Delete your account", href: "/delete-account" },
   ],
   contact: [
     { label: "lokesh@doqto.ai", href: "mailto:lokesh@doqto.ai" },

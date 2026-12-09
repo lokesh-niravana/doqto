@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SECTION_IDS, STORE_LINKS } from "@/lib/constants";
+import { SECTION_IDS, SOCIAL_LINKS, STORE_LINKS } from "@/lib/constants";
 
 const groups = [
   {
@@ -26,12 +26,9 @@ const groups = [
     links: [
       { label: "Support", href: "/support" },
       { label: "lokesh@doqto.ai", href: "mailto:lokesh@doqto.ai" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/doqto-ai/" },
-      { label: "Instagram", href: "https://www.instagram.com/doqto.ai/" },
-      {
-        label: "Facebook",
-        href: "https://www.facebook.com/profile.php?id=61596756242591",
-      },
+      { label: "LinkedIn", href: SOCIAL_LINKS.linkedin },
+      { label: "Instagram", href: SOCIAL_LINKS.instagram },
+      { label: "Facebook", href: SOCIAL_LINKS.facebook },
     ],
   },
 ] as const;

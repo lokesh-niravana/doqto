@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -31,9 +31,9 @@ const title = "Doqto — Secure Healthcare Messaging";
 const description =
   "HIPAA-compliant messaging platform, encrypted in transit and at rest, with voice messaging and organization management. Built for healthcare teams.";
 
-// No alternates.canonical here: every page inherits root metadata, so a
-// canonical set here would point every page at the homepage. Each page
-// declares its own.
+// No alternates.canonical and no openGraph.url here: every page inherits
+// root metadata, so either would point every page at the homepage (the
+// canonical bug that was live until PR #12). Each page declares its own.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
@@ -60,7 +60,6 @@ export const metadata: Metadata = {
       "HIPAA-compliant messaging, encrypted in transit and at rest. Built for healthcare teams.",
     type: "website",
     siteName: "Doqto",
-    url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
   },
   twitter: {

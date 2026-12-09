@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Journey from "@/components/sections/Journey";
 import { Download, HowItWorks, Testimonials } from "@/components/sections/Closing";
 import Reveal from "@/components/ui/Reveal";
-import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/lib/site";
+import { SITE_URL, SOCIAL_LINKS, STORE_LINKS } from "@/lib/constants";
 
 // The homepage canonical is written out below rather than through
 // metadata.alternates: Next.js trims it to https://www.doqto.ai, while every
@@ -25,21 +25,21 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: "DOQTO LLC",
       alternateName: "Doqto",
-      url: `${SITE_URL}/`,
+      url: CANONICAL,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
       email: "support@doqto.ai",
       sameAs: [
-        "https://www.linkedin.com/company/doqto-ai/",
-        "https://www.instagram.com/doqto.ai/",
-        "https://www.facebook.com/profile.php?id=61596756242591",
-        APP_STORE_URL,
-        PLAY_STORE_URL,
+        SOCIAL_LINKS.linkedin,
+        SOCIAL_LINKS.instagram,
+        SOCIAL_LINKS.facebook,
+        STORE_LINKS.appStore,
+        STORE_LINKS.googlePlay,
       ],
     },
     {
       "@type": "WebSite",
       name: "Doqto",
-      url: `${SITE_URL}/`,
+      url: CANONICAL,
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],

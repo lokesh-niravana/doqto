@@ -173,13 +173,39 @@ resource "aws_cloudfront_origin_access_control" "api" {
   signing_protocol                  = "sigv4"
 }
 
-# Rewrites clean URLs (/privacy) to the files next export emits (/privacy.html).
+# Viewer-request function, two jobs:
+# 1. doqto.ai -> https://www.doqto.ai (301, path and query kept). www is the
+#    canonical origin (SITE_URL in landing/src/lib/constants.ts); the bare domain used to serve
+#    the same pages, so crawlers saw every page twice.
+# 2. Rewrites clean URLs (/privacy) to the files next export emits
+#    (/privacy.html).
+# Only the default behaviour runs it, so /api/* still answers on both hosts.
 resource "aws_cloudfront_function" "rewrite" {
   name    = "${local.name}-rewrite"
   runtime = "cloudfront-js-2.0"
   code    = <<-EOF
     function handler(event) {
       var req = event.request;
+      if (req.headers.host && req.headers.host.value === "doqto.ai") {
+        var qs = [];
+        for (var key in req.querystring) {
+          var q = req.querystring[key];
+          var values = q.multiValue ? q.multiValue : [q];
+          for (var i = 0; i < values.length; i++) {
+            qs.push(values[i].value === "" ? key : key + "=" + values[i].value);
+          }
+        }
+        return {
+          statusCode: 301,
+          statusDescription: "Moved Permanently",
+          headers: {
+            location: { value: "https://www.doqto.ai" + req.uri + (qs.length ? "?" + qs.join("&") : "") },
+            // Set here as well: a response a function generates may not pass
+            // through the response headers policy.
+            "strict-transport-security": { value: "max-age=${local.hsts_max_age}" }
+          }
+        };
+      }
       if (req.uri.endsWith("/") && req.uri !== "/") req.uri = req.uri.slice(0, -1);
       if (!req.uri.includes(".") && req.uri !== "/") req.uri += ".html";
       return req;
@@ -187,11 +213,30 @@ resource "aws_cloudfront_function" "rewrite" {
   EOF
 }
 
+# HSTS on every response. One year, this host only: includeSubDomains and
+# preload are left off on purpose, because sent from doqto.ai they would bind
+# every other doqto.ai subdomain (API, mail links) to HTTPS for a year with no
+# quick way back.
+resource "aws_cloudfront_response_headers_policy" "security" {
+  name = "${local.name}-security"
+
+  security_headers_config {
+    strict_transport_security {
+      access_control_max_age_sec = local.hsts_max_age
+      include_subdomains         = false
+      preload                    = false
+      override                   = true
+    }
+  }
+}
+
 locals {
   # AWS managed cache/origin-request policy IDs
   cache_optimized = "658327ea-f89d-4fab-a63d-7e88639e58f6"
   cache_disabled  = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
   fwd_all_no_host = "b689b0a8-53d0-40ab-baf2-68738e2966ac"
+
+  hsts_max_age = 31536000
 }
 
 resource "aws_cloudfront_distribution" "site" {
@@ -226,6 +271,8 @@ resource "aws_cloudfront_distribution" "site" {
     cache_policy_id        = local.cache_optimized
     compress               = true
 
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.rewrite.arn
@@ -240,6 +287,8 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods           = ["GET", "HEAD"]
     cache_policy_id          = local.cache_disabled
     origin_request_policy_id = local.fwd_all_no_host
+
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
   }
 
   custom_error_response {

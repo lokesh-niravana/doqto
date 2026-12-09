@@ -102,6 +102,33 @@ export default function DeleteAccountPage() {
             <div className="space-y-6 text-ink-soft leading-relaxed">
               <div>
                 <h3 className="font-medium text-ink mb-1">
+                  Should I save anything first?
+                </h3>
+                <p>
+                  You can download your account information first from{" "}
+                  <span className="text-ink">Settings</span>,{" "}
+                  <span className="text-ink">Account</span>,{" "}
+                  <span className="text-ink">Request account info</span>: your
+                  profile, settings, organisations, connections and groups.
+                  Messages are not included in that download and cannot be
+                  recovered after deletion.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink mb-1">
+                  I lost my phone. Do I need to delete my account?
+                </h3>
+                <p>
+                  No. Sign in on another phone and sign the lost one out under{" "}
+                  <span className="text-ink">Settings</span>,{" "}
+                  <span className="text-ink">Account</span>,{" "}
+                  <span className="text-ink">Linked devices</span>. Doqto erases
+                  its messages and media from the lost phone the next time it
+                  connects, and your account stays intact.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink mb-1">
                   Does uninstalling the app delete my account?
                 </h3>
                 <p>
@@ -116,9 +143,18 @@ export default function DeleteAccountPage() {
                   What happens to my paid subscription?
                 </h3>
                 <p>
-                  Deleting your account cancels any active Doqto subscription
-                  at the same time, so you are not charged again. You do not
-                  need to cancel it separately first.
+                  It depends on where you subscribed. A subscription bought on
+                  the Doqto website is cancelled automatically when you delete
+                  your account, so you are not charged again.
+                </p>
+                <p className="mt-2">
+                  A subscription bought in the iPhone app is billed by Apple,
+                  and Apple does not let us cancel it for you. Cancel it before
+                  or after deleting your account in your iPhone&apos;s{" "}
+                  <span className="text-ink">Settings</span>: tap your name,
+                  then <span className="text-ink">Subscriptions</span>, then
+                  Doqto. Deleting the app or the account alone does not stop
+                  Apple&apos;s billing.
                 </p>
               </div>
               <div>

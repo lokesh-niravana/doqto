@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/baa" },
   title: "Business Associate Agreement | Doqto",
   description:
     "Business Associate Agreement (BAA) for Doqto — HIPAA-compliant terms governing the handling of Protected Health Information.",
@@ -17,14 +18,14 @@ export default function BAAPage() {
           <h1 className="text-4xl sm:text-5xl font-bold text-ink mb-4">
             Business Associate Agreement
           </h1>
-          <p className="text-ink-soft mb-12">Last updated: March 2026</p>
+          <p className="text-ink-soft mb-12">Last updated: November 2026</p>
 
           <div className="bg-card border border-line rounded-xl p-6 mb-12">
             <p className="text-ink-soft leading-relaxed text-sm">
               This Business Associate Agreement (&quot;BAA&quot;) is entered
               into by and between the healthcare organization or provider using
-              the Doqto platform (&quot;Covered Entity&quot;) and Doqto,
-              Inc. (&quot;Business Associate&quot;). This BAA supplements and is
+              the Doqto platform (&quot;Covered Entity&quot;) and DOQTO LLC
+              (&quot;Business Associate&quot;). This BAA supplements and is
               made part of the Terms of Service between the parties.
             </p>
           </div>
@@ -48,7 +49,7 @@ export default function BAAPage() {
               </li>
               <li>
                 <span className="text-ink">Business Associate:</span>{" "}
-                Doqto, Inc., which creates, receives, maintains, or transmits
+                DOQTO LLC, which creates, receives, maintains, or transmits
                 Protected Health Information on behalf of the Covered Entity
               </li>
               <li>
@@ -198,7 +199,7 @@ export default function BAAPage() {
             </h3>
             <ul className="list-disc list-inside text-ink-soft space-y-2 ml-4">
               <li>
-                AES-256 end-to-end encryption for all communications and file
+                AES-256 encryption at rest for all communications and file
                 transfers
               </li>
               <li>TLS 1.3 encryption for data in transit</li>
@@ -387,7 +388,7 @@ export default function BAAPage() {
             </p>
             <div className="mt-4 text-ink-soft">
               <p className="text-ink font-medium">
-                Doqto, Inc. — Privacy Officer
+                DOQTO LLC — Privacy Officer
               </p>
               <p>
                 Email:{" "}

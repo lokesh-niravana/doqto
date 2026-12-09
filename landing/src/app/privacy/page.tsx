@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy | Doqto",
   description:
     "Privacy Policy for Doqto — learn how we protect your data with HIPAA-compliant practices, encryption in transit and at rest, and strict data handling policies.",

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
-import { SITE_URL, STORE_LINKS } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -31,11 +31,13 @@ const title = "Doqto — Secure Healthcare Messaging";
 const description =
   "HIPAA-compliant messaging platform, encrypted in transit and at rest, with voice messaging and organization management. Built for healthcare teams.";
 
+// No alternates.canonical here: every page inherits root metadata, so a
+// canonical set here would point every page at the homepage. Each page
+// declares its own.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
-  alternates: { canonical: "/" },
   keywords: [
     "HIPAA compliant messaging",
     "healthcare communication",
@@ -76,28 +78,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      name: "DOQTO LLC",
-      url: SITE_URL,
-      logo: `${SITE_URL}/android-chrome-512x512.png`,
-      sameAs: ["https://www.linkedin.com/company/doqto-ai/"],
-    },
-    { "@type": "WebSite", name: "Doqto", url: SITE_URL },
-    {
-      "@type": "MobileApplication",
-      name: "Doqto",
-      applicationCategory: "MedicalApplication",
-      operatingSystem: "iOS, Android",
-      description,
-      installUrl: [STORE_LINKS.appStore, STORE_LINKS.googlePlay],
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: {
@@ -113,10 +93,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-QVZW44YQCK"
           strategy="lazyOnload"

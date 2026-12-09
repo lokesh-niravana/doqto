@@ -1,8 +1,8 @@
-export const SITE_URL = "https://www.doqto.ai";
+import { APP_STORE_URL, PLAY_STORE_URL } from "./site";
 
 export const STORE_LINKS = {
-  appStore: "https://apps.apple.com/app/id6823733882",
-  googlePlay: "https://play.google.com/store/apps/details?id=com.doqto.app",
+  appStore: APP_STORE_URL,
+  googlePlay: PLAY_STORE_URL,
 } as const;
 
 export const SECTION_IDS = {

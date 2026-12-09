@@ -18,6 +18,7 @@ const groups = [
       { label: "Terms of Service", href: "/terms" },
       { label: "BAA", href: "/baa" },
       { label: "HIPAA Compliance", href: "/hipaa" },
+      { label: "Delete your account", href: "/delete-account" },
     ],
   },
   {
@@ -26,6 +27,11 @@ const groups = [
       { label: "Support", href: "/support" },
       { label: "lokesh@doqto.ai", href: "mailto:lokesh@doqto.ai" },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/doqto-ai/" },
+      { label: "Instagram", href: "https://www.instagram.com/doqto.ai/" },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/profile.php?id=61596756242591",
+      },
     ],
   },
 ] as const;

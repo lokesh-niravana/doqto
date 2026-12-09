@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service | Doqto",
   description:
     "Terms of Service for Doqto — HIPAA-compliant healthcare messaging platform, encrypted in transit and at rest.",

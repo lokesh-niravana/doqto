@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/constants";
+import { INDEXED_PAGES, SITE_URL } from "@/lib/site";
 
+// Static export: generated once at build time into out/sitemap.xml.
 export const dynamic = "force-static";
 
-const routes = ["", "/get", "/support", "/hipaa", "/baa", "/privacy", "/terms", "/delete-account"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `${SITE_URL}${route}`,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.5,
+  return INDEXED_PAGES.map(({ path, changeFrequency, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency,
+    priority,
   }));
 }

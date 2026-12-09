@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hipaa" },
   title: "HIPAA Compliance | Doqto",
   description:
     "How Doqto protects Protected Health Information: encryption, access controls, audit trails, Business Associate Agreements and what is still in progress.",

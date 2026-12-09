@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">The five HIPAA Security Rule technical safeguards for a texting app</title>
+  <desc id="d">A message travels from one clinician's phone to another's. Around it, the five technical safeguards in 45 CFR 164.312: access control, audit controls, integrity, person or entity authentication, and transmission security. Underneath, the Business Associate Agreement with the app vendor.</desc>
+  <rect width="760" height="420" rx="18" fill="#f7f3ec"/>
+
+  <!-- phones -->
+  <g fill="#ffffff" stroke="#211f1a" stroke-width="2">
+    <rect x="40" y="120" width="96" height="170" rx="16"/>
+    <rect x="624" y="120" width="96" height="170" rx="16"/>
+  </g>
+  <g fill="#2e6e74">
+    <rect x="56" y="170" width="64" height="22" rx="8"/>
+    <rect x="640" y="200" width="64" height="22" rx="8"/>
+  </g>
+  <g fill="#e3dccd">
+    <rect x="56" y="200" width="48" height="16" rx="6"/>
+    <rect x="656" y="172" width="48" height="16" rx="6"/>
+  </g>
+  <text x="88" y="315" text-anchor="middle" font-size="14" fill="#6b6559">Sender</text>
+  <text x="672" y="315" text-anchor="middle" font-size="14" fill="#6b6559">Recipient</text>
+
+  <!-- encrypted path -->
+  <path d="M146 205 H614" stroke="#2e6e74" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+  <path d="M604 196 L616 205 L604 214" stroke="#2e6e74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="318" y="186" width="124" height="38" rx="19" fill="#2e6e74"/>
+  <text x="380" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#f7f3ec">Encrypted PHI</text>
+
+  <!-- safeguards -->
+  <g font-size="14" fill="#211f1a">
+    <g>
+      <rect x="168" y="44" width="196" height="64" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+      <text x="184" y="70" font-weight="700">Access control</text>
+      <text x="184" y="92" fill="#6b6559" font-size="12.5">Unique users, authorised only</text>
+    </g>
+    <g>
+      <rect x="396" y="44" width="196" height="64" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+      <text x="412" y="70" font-weight="700">Authentication</text>
+      <text x="412" y="92" fill="#6b6559" font-size="12.5">Users are who they claim</text>
+    </g>
+    <g>
+      <rect x="168" y="300" width="128" height="64" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+      <text x="184" y="326" font-weight="700">Audit controls</text>
+      <text x="184" y="348" fill="#6b6559" font-size="12.5">Who did what</text>
+    </g>
+    <g>
+      <rect x="316" y="300" width="128" height="64" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+      <text x="332" y="326" font-weight="700">Integrity</text>
+      <text x="332" y="348" fill="#6b6559" font-size="12.5">No silent changes</text>
+    </g>
+    <g>
+      <rect x="464" y="300" width="128" height="64" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+      <text x="480" y="326" font-weight="700">Transmission</text>
+      <text x="480" y="348" fill="#6b6559" font-size="12.5">Safe in transit</text>
+    </g>
+  </g>
+  <g stroke="#e3dccd" stroke-width="2">
+    <path d="M266 108 V186"/><path d="M494 108 V186"/>
+    <path d="M232 224 V300"/><path d="M380 224 V300"/><path d="M528 224 V300"/>
+  </g>
+
+  <!-- BAA band -->
+  <rect x="40" y="384" width="680" height="24" rx="12" fill="#efe7da"/>
+  <text x="380" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#24565b">All under a signed Business Associate Agreement with the app vendor</text>
+</svg>

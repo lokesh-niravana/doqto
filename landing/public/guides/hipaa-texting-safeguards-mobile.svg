@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 600" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">The five HIPAA Security Rule technical safeguards for a texting app</title>
+  <desc id="d">A message travels encrypted from the sender to the recipient. The five technical safeguards in 45 CFR 164.312 apply: access control, authentication, audit controls, integrity and transmission security, all under a Business Associate Agreement with the app vendor.</desc>
+  <rect width="360" height="600" rx="18" fill="#f7f3ec"/>
+
+  <!-- sender / encrypted / recipient -->
+  <g font-size="15" fill="#6b6559" text-anchor="middle">
+    <rect x="24" y="24" width="92" height="48" rx="12" fill="#ffffff" stroke="#211f1a" stroke-width="2"/>
+    <text x="70" y="54" fill="#211f1a">Sender</text>
+    <rect x="244" y="24" width="92" height="48" rx="12" fill="#ffffff" stroke="#211f1a" stroke-width="2"/>
+    <text x="290" y="54" fill="#211f1a">Recipient</text>
+  </g>
+  <path d="M120 48 H238" stroke="#2e6e74" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+  <path d="M230 41 L240 48 L230 55" stroke="#2e6e74" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="88" width="136" height="34" rx="17" fill="#2e6e74"/>
+  <text x="180" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#f7f3ec">Encrypted PHI</text>
+
+  <!-- safeguards -->
+  <g font-size="17" fill="#211f1a">
+    <rect x="24" y="142" width="312" height="62" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+    <text x="42" y="168" font-weight="700">Access control</text>
+    <text x="42" y="190" font-size="14.5" fill="#6b6559">Unique users, authorised only</text>
+
+    <rect x="24" y="214" width="312" height="62" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+    <text x="42" y="240" font-weight="700">Authentication</text>
+    <text x="42" y="262" font-size="14.5" fill="#6b6559">Users are who they claim to be</text>
+
+    <rect x="24" y="286" width="312" height="62" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+    <text x="42" y="312" font-weight="700">Audit controls</text>
+    <text x="42" y="334" font-size="14.5" fill="#6b6559">A record of who did what</text>
+
+    <rect x="24" y="358" width="312" height="62" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+    <text x="42" y="384" font-weight="700">Integrity</text>
+    <text x="42" y="406" font-size="14.5" fill="#6b6559">No silent changes to messages</text>
+
+    <rect x="24" y="430" width="312" height="62" rx="12" fill="#ffffff" stroke="#e3dccd" stroke-width="2"/>
+    <text x="42" y="456" font-weight="700">Transmission security</text>
+    <text x="42" y="478" font-size="14.5" fill="#6b6559">Protected in transit</text>
+  </g>
+
+  <!-- BAA band -->
+  <rect x="24" y="512" width="312" height="64" rx="14" fill="#efe7da"/>
+  <text x="180" y="539" text-anchor="middle" font-size="15" font-weight="700" fill="#24565b">All under a signed Business</text>
+  <text x="180" y="560" text-anchor="middle" font-size="15" font-weight="700" fill="#24565b">Associate Agreement (BAA)</text>
+</svg>

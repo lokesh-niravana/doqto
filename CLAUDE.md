@@ -21,6 +21,14 @@ swipe down".
 - Numeric keypads have no return key, so without the above the user is
   trapped. That is the bug this rule exists to prevent.
 
+- **Leaving the screen → keyboard goes.** Per-field dismissal does not cover
+  a tab switch (the old tab stays mounted offstage with its field focused) or
+  a page pushed/popped over a focused field. `KeyboardGuard`
+  (`lib/core/utils/keyboard_guard.dart`) sits on the router root and every
+  shell branch, and the tab bar calls `dismissKeyboard()` before switching.
+  Any new navigator (a nested shell, a separate `Navigator`) gets its own
+  `KeyboardGuard()` observer. Guarded by `test/widgets/keyboard_guard_test.dart`.
+
 Prefer `AppTextField` and `PhoneField` — both already comply. If a screen
 needs a raw `TextField`, it carries `onTapOutside` itself. Guarded by
 `test/widgets/keyboard_dismiss_test.dart` and

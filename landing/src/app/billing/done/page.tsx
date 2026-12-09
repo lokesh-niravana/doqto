@@ -25,16 +25,16 @@ export default function BillingDone() {
   return (
     <>
       <Navbar />
-      <main className="bg-cream min-h-screen pt-24 pb-16 flex items-center">
-        <div className="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-ink mb-4">
+      <main id="main" className="doc doc--center">
+        <div className="doc__inner">
+          <h1>
             {cancelled
               ? "Checkout cancelled"
               : portal
                 ? "You're all set"
                 : "Payment received"}
           </h1>
-          <p className="text-ink-soft leading-relaxed mb-8">
+          <p className="lede">
             {cancelled
               ? "Nothing was charged. You can subscribe any time from the app."
               : portal
@@ -43,7 +43,7 @@ export default function BillingDone() {
           </p>
           <a
             href="doqto:///billing"
-            className="inline-block rounded-full bg-primary text-white font-semibold px-8 py-3"
+            className="btn"
           >
             Open Doqto
           </a>

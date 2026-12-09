@@ -13,8 +13,8 @@ export default function DeleteAccountPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-cream min-h-screen pt-24 pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main" className="doc">
+        <div className="doc__inner">
           <h1 className="text-4xl sm:text-5xl font-bold text-ink mb-4">
             Delete your Doqto account
           </h1>

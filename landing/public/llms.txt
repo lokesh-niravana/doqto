@@ -5,7 +5,7 @@
 Key facts:
 
 - Who it is for: physicians (verified against the US NPPES NPI registry), and the clinics, hospitals and health networks they work in.
-- What it does: real-time and voice messaging with transcription, groups, organization management with departments and roles, scheduled messages.
+- What it does: real-time and voice messaging with transcription, groups, organization management with departments and roles, scheduled and disappearing messages.
 - Security: AES-256-GCM encryption at rest, TLS 1.2+ in transit, audit logging, configurable retention, and a Business Associate Agreement (BAA) for HIPAA. Messages are not end-to-end encrypted.
 - Price: free for verified physicians.
 - Download: [App Store](https://apps.apple.com/app/id6823733882), [Google Play](https://play.google.com/store/apps/details?id=com.doqto.app)

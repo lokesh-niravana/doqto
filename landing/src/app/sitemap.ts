@@ -1,13 +1,17 @@
 import type { MetadataRoute } from "next";
-import { INDEXED_PAGES, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/constants";
 
-// Static export: generated once at build time into out/sitemap.xml.
 export const dynamic = "force-static";
 
+// /get is left out on purpose: it redirects Android, which includes
+// Googlebot, to the Play Store. The homepage keeps its trailing slash to match
+// its canonical and every internal link.
+const routes = ["/", "/support", "/hipaa", "/baa", "/privacy", "/terms", "/delete-account"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return INDEXED_PAGES.map(({ path, changeFrequency, priority }) => ({
-    url: `${SITE_URL}${path}`,
-    changeFrequency,
-    priority,
+  return routes.map((route) => ({
+    url: `${SITE_URL}${route}`,
+    changeFrequency: route === "/" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : 0.5,
   }));
 }

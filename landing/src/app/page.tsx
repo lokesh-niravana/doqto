@@ -1,15 +1,9 @@
 import Navbar from "@/components/layout/Navbar";
-import HeroSection from "@/components/sections/HeroSection";
-import ProblemSection from "@/components/sections/ProblemSection";
-import FeaturesSection from "@/components/sections/FeaturesSection";
-import SecuritySection from "@/components/sections/SecuritySection";
-import HowItWorksSection from "@/components/sections/HowItWorksSection";
-import AudienceSection from "@/components/sections/AudienceSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import FinalCTASection from "@/components/sections/FinalCTASection";
 import Footer from "@/components/layout/Footer";
-import ParticleField from "@/components/effects/ParticleField";
-import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from "@/lib/site";
+import Journey from "@/components/sections/Journey";
+import { Download, HowItWorks, Testimonials } from "@/components/sections/Closing";
+import Reveal from "@/components/ui/Reveal";
+import { SITE_URL, SOCIAL_LINKS, STORE_LINKS } from "@/lib/constants";
 
 // The homepage canonical is written out below rather than through
 // metadata.alternates: Next.js trims it to https://www.doqto.ai, while every
@@ -31,21 +25,21 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: "DOQTO LLC",
       alternateName: "Doqto",
-      url: `${SITE_URL}/`,
+      url: CANONICAL,
       logo: `${SITE_URL}/android-chrome-512x512.png`,
       email: "support@doqto.ai",
       sameAs: [
-        "https://www.linkedin.com/company/doqto-ai/",
-        "https://www.instagram.com/doqto.ai/",
-        "https://www.facebook.com/profile.php?id=61596756242591",
-        APP_STORE_URL,
-        PLAY_STORE_URL,
+        SOCIAL_LINKS.linkedin,
+        SOCIAL_LINKS.instagram,
+        SOCIAL_LINKS.facebook,
+        STORE_LINKS.appStore,
+        STORE_LINKS.googlePlay,
       ],
     },
     {
       "@type": "WebSite",
       name: "Doqto",
-      url: `${SITE_URL}/`,
+      url: CANONICAL,
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
@@ -54,24 +48,20 @@ const structuredData = {
 export default function Home() {
   return (
     <>
-      <ParticleField />
       <link rel="canonical" href={CANONICAL} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navbar />
-      <main className="relative z-10">
-        <HeroSection />
-        <ProblemSection />
-        <FeaturesSection />
-        <SecuritySection />
-        <HowItWorksSection />
-        <AudienceSection />
-        <TestimonialsSection />
-        <FinalCTASection />
+      <main id="main">
+        <Journey />
+        <HowItWorks />
+        <Testimonials />
+        <Download />
       </main>
       <Footer />
+      <Reveal />
     </>
   );
 }

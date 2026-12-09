@@ -13,6 +13,7 @@ Key facts:
 ## Pages
 
 - [Home](https://www.doqto.ai/): what Doqto does and who it is for
+- [Clinical communication software](https://www.doqto.ai/clinical-communication-software): what Doqto does for care teams: messaging, voice notes, groups, organisation policies and security
 - [HIPAA Compliance](https://www.doqto.ai/hipaa): safeguards in place today and what is still in progress
 - [HIPAA-compliant texting guide](https://www.doqto.ai/hipaa-compliant-texting): what HIPAA requires of clinician texting, why SMS and consumer apps fall short, and a checklist for choosing a secure messaging app
 - [Business associates and BAAs guide](https://www.doqto.ai/hipaa-business-associate-agreement): who counts as a HIPAA business associate, what a Business Associate Agreement must contain, and what business associates are liable for

@@ -41,7 +41,15 @@ export default function HIPAAPage() {
               This page describes the safeguards that are in place today and,
               in plain terms, the parts of our compliance programme that are
               still being completed. We would rather tell you what is in
-              progress than overstate it.
+              progress than overstate it. For what HIPAA asks of clinician
+              messaging in general, see our{" "}
+              <a
+                href="/hipaa-compliant-texting"
+                className="text-primary hover:underline"
+              >
+                guide to HIPAA-compliant texting
+              </a>
+              .
             </p>
           </section>
 

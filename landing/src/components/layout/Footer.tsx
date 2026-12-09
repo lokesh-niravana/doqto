@@ -7,6 +7,7 @@ const groups = [
     links: [
       { label: "Security", href: `/#${SECTION_IDS.security}` },
       { label: "How it works", href: `/#${SECTION_IDS.howItWorks}` },
+      { label: "For care teams", href: "/clinical-communication-software" },
       { label: "HIPAA texting guide", href: "/hipaa-compliant-texting" },
       { label: "BAA guide", href: "/hipaa-business-associate-agreement" },
       { label: "App Store", href: STORE_LINKS.appStore },

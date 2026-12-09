@@ -95,8 +95,68 @@ export default function DeleteAccountPage() {
             </p>
           </section>
 
+          <section className="mb-10">
+            <h2 className="text-xl font-semibold text-ink mb-4">
+              <span className="text-primary mr-2">5.</span>Common questions
+            </h2>
+            <div className="space-y-6 text-ink-soft leading-relaxed">
+              <div>
+                <h3 className="font-medium text-ink mb-1">
+                  Does uninstalling the app delete my account?
+                </h3>
+                <p>
+                  No. Removing Doqto from your phone leaves your account and
+                  messages in place, and colleagues can still message you. Use{" "}
+                  <span className="text-ink">Delete account</span> in Settings
+                  to remove it.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink mb-1">
+                  What happens to my paid subscription?
+                </h3>
+                <p>
+                  Deleting your account cancels any active Doqto subscription
+                  at the same time, so you are not charged again. You do not
+                  need to cancel it separately first.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink mb-1">
+                  What do my colleagues see?
+                </h3>
+                <p>
+                  You disappear from colleague search straight away, your
+                  connections and group memberships end, and the messages you
+                  sent are removed from their conversations, except where your
+                  organisation has placed a legal hold as described above.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink mb-1">
+                  Can I undo it, or sign up again later?
+                </h3>
+                <p>
+                  Deletion cannot be undone and the deleted account cannot be
+                  signed in to. You can sign up again with the same phone
+                  number or Google or Apple account, but that creates a new,
+                  empty account: none of your old profile, connections or
+                  messages come back.
+                </p>
+              </div>
+            </div>
+          </section>
+
           <p className="text-ink-soft leading-relaxed">
-            See the{" "}
+            Questions about your data? Visit{" "}
+            <a href="/support" className="text-primary">
+              Support
+            </a>{" "}
+            or email{" "}
+            <a href="mailto:privacy@doqto.ai" className="text-primary">
+              privacy@doqto.ai
+            </a>
+            . See the{" "}
             <a href="/privacy" className="text-primary">
               Privacy Policy
             </a>{" "}

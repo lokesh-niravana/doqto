@@ -304,7 +304,7 @@ export default function HipaaTextingGuide() {
           <section className="mb-10">
             <h2 className={h2}>How Doqto approaches it</h2>
             <p className={p}>
-              Doqto is a secure messaging app for physicians and healthcare
+              Doqto is HIPAA compliant messaging for physicians and healthcare
               teams. In brief:
             </p>
             <ul className={ul}>

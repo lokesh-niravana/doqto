@@ -188,6 +188,11 @@ export default function ClinicalCommunicationPage() {
 
           <section className="mb-10">
             <h2 className={h2}>Security and HIPAA</h2>
+            <p className={p}>
+              HIPAA compliant messaging takes more than encryption: a signed
+              BAA, audit trails and organisation controls as well. Doqto
+              provides all of them:
+            </p>
             <ul className={ul}>
               <li>
                 DOQTO LLC signs a{" "}

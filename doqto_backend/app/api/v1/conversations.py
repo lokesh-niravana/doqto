@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -12,6 +13,7 @@ from app.api.ws_manager import ws_manager
 from app.core.constants import (
     MESSAGE_DELETED_PREVIEW,
     CHAT_LIST_PREVIEW_MAX_LEN,
+    MENTION_TOKEN_PATTERN,
     DISAPPEAR_OPTIONS_SEC,
     MEDIA_PAGE_SIZE,
     MESSAGES_PAGE_SIZE,
@@ -128,7 +130,26 @@ async def _is_org_admin(
     return member is not None and member.org_role == OrgRole.ADMIN
 
 
-def _preview_for(msg: Message | None) -> str | None:
+_MENTION_RE = re.compile(MENTION_TOKEN_PATTERN)
+
+
+def _resolve_mentions(text: str, names: dict[uuid.UUID, str]) -> str:
+    """`@[<uuid>]` → `@Dr Name` (or `@someone` for an id we can't name), so
+    the chat list never shows a raw id. Names are directory data, not PHI."""
+
+    def sub(m: re.Match[str]) -> str:
+        try:
+            name = names.get(uuid.UUID(m.group(1)))
+        except ValueError:
+            name = None
+        return f"@{name}" if name else "@someone"
+
+    return _MENTION_RE.sub(sub, text)
+
+
+def _preview_for(
+    msg: Message | None, mention_names: dict[uuid.UUID, str] | None = None
+) -> str | None:
     if msg is not None and msg.deleted_at is not None:
         return MESSAGE_DELETED_PREVIEW
     if msg is None:
@@ -145,7 +166,8 @@ def _preview_for(msg: Message | None) -> str | None:
         text = crypto.decrypt(blob, msg.key_version)
     except Exception:
         return None
-    text = text.strip()
+    # Resolve before truncating: a cut must never split a token.
+    text = _resolve_mentions(text, mention_names or {}).strip()
     if len(text) > CHAT_LIST_PREVIEW_MAX_LEN:
         text = text[: CHAT_LIST_PREVIEW_MAX_LEN - 1].rstrip() + "…"
     return text
@@ -170,6 +192,7 @@ def _to_out(
     member_ids: list[uuid.UUID],
     last_msg: Message | None = None,
     group_id: uuid.UUID | None = None,
+    mention_names: dict[uuid.UUID, str] | None = None,
 ) -> ConversationOut:
     out = ConversationOut.model_validate(conv)
     out.member_ids = member_ids
@@ -179,7 +202,7 @@ def _to_out(
         out.last_message_at = last_msg.created_at
         out.last_message_sender_id = last_msg.sender_id
         out.last_message_type = last_msg.type
-        out.last_message_preview = _preview_for(last_msg)
+        out.last_message_preview = _preview_for(last_msg, mention_names)
     return out
 
 
@@ -215,17 +238,24 @@ async def list_conversations(
     for c in convs:
         if c.type == ConversationType.DIRECT:
             other_ids.update(uid for uid in conv_members[c.id] if uid != user.id)
+    # People @mentioned in a last message, so its preview shows names.
+    mentioned: set[uuid.UUID] = set()
+    for m in latest.values():
+        if m is not None and m.deleted_at is None and m.mentions:
+            mentioned.update(m.mentions)
     names: dict[uuid.UUID, str] = {}
-    if other_ids:
+    if other_ids or mentioned:
         rows = await db.execute(
-            select(User.id, User.full_name).where(User.id.in_(other_ids))
+            select(User.id, User.full_name).where(User.id.in_(other_ids | mentioned))
         )
         names = dict(rows.all())
     group_ids = await _group_ids(convs, db)
     export_ok = await MediaService.export_allowed_map(user_id=user.id, convs=convs, db=db)
     out: list[ConversationOut] = []
     for c in convs:
-        o = _to_out(c, conv_members[c.id], latest.get(c.id), group_ids.get(c.id))
+        o = _to_out(
+            c, conv_members[c.id], latest.get(c.id), group_ids.get(c.id), names
+        )
         o.media_export_allowed = export_ok.get(c.id, False)
         if c.type == ConversationType.DIRECT:
             o.display_name = next(

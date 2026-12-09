@@ -1,6 +1,8 @@
 """Recommended for you: who is suggested, in what order, and who never is."""
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
+
 from app.models import Block, ConnectionInvitation, UserPrivacySettings
 from tests import helpers
 
@@ -131,3 +133,42 @@ async def test_unfinished_sign_ups_are_never_suggested_or_found(client, db):
         headers=await helpers.auth_headers(me.id),
     )
     assert [c["full_name"] for c in r.json()["data"]] == ["Dr Real"]
+
+
+async def test_ignored_or_withdrawn_requests_keep_people_out_during_cooldown(client, db):
+    """A doctor who ignored my request (silently) must not come straight back
+    as a suggestion; nor one I withdrew from, until the re-send cooldown ends."""
+    me = await helpers.create_user(db, full_name="Dr Me")
+    ignored_me = await helpers.create_user(db, full_name="Dr Ignored Me")
+    withdrawn = await helpers.create_user(db, full_name="Dr Withdrawn")
+    long_ago = await helpers.create_user(db, full_name="Dr Long Ago")
+    i_ignored = await helpers.create_user(db, full_name="Dr I Ignored")
+    now = datetime.now(UTC)
+    db.add_all([
+        ConnectionInvitation(
+            sender_id=me.id, recipient_id=ignored_me.id, status="ignored",
+            responded_at=now - timedelta(days=1),
+        ),
+        ConnectionInvitation(
+            sender_id=me.id, recipient_id=withdrawn.id, status="withdrawn",
+            responded_at=now - timedelta(hours=2),
+        ),
+        # Ignored, but the 21-day cooldown has passed: suggestable again.
+        ConnectionInvitation(
+            sender_id=me.id, recipient_id=long_ago.id, status="ignored",
+            responded_at=now - timedelta(days=40),
+        ),
+        # Someone whose request *I* ignored is still a valid suggestion for
+        # me to send to (the cooldown protects recipients, not senders).
+        ConnectionInvitation(
+            sender_id=i_ignored.id, recipient_id=me.id, status="ignored",
+            responded_at=now - timedelta(days=1),
+        ),
+    ])
+    await db.commit()
+
+    names = [n for n, _ in await _names(client, me)]
+    assert "Dr Ignored Me" not in names
+    assert "Dr Withdrawn" not in names
+    assert "Dr Long Ago" in names
+    assert "Dr I Ignored" in names

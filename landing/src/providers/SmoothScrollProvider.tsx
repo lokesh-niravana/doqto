@@ -2,43 +2,41 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
+/*
+ * Smooth scroll for fine pointers only. Touch keeps native inertia, reduced
+ * motion keeps native scrolling, and the native scrollbar and scroll position
+ * stay real either way, so find-in-page, anchors and the keyboard all work.
+ */
 export default function SmoothScrollProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis: Lenis | null = null;
 
-    if (prefersReduced) return;
+    const sync = () => {
+      lenis?.destroy();
+      lenis = null;
+      delete (window as unknown as { lenis?: Lenis }).lenis;
+      if (reduced.matches) return;
+      lenis = new Lenis({
+        duration: 1.1,
+        autoRaf: true,
+        syncTouch: false,
+        anchors: true,
+      });
+      (window as unknown as { lenis?: Lenis }).lenis = lenis;
+    };
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
-    });
-
-    // Expose lenis globally for nav scrolling
-    (window as unknown as { lenis: Lenis }).lenis = lenis;
-
-    // Sync Lenis with GSAP ScrollTrigger
-    lenis.on("scroll", ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
+    sync();
+    reduced.addEventListener("change", sync);
     return () => {
-      lenis.destroy();
-      gsap.ticker.remove(lenis.raf as unknown as gsap.TickerCallback);
+      reduced.removeEventListener("change", sync);
+      lenis?.destroy();
+      delete (window as unknown as { lenis?: Lenis }).lenis;
     };
   }, []);
 

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/di/providers.dart';
 import '../core/enums/app_enums.dart';
+import '../data/api/api_client.dart';
 import '../data/api/websocket_client.dart';
 import '../data/models/network_profile.dart';
 import '../data/repositories/network_repository.dart';
@@ -258,13 +259,16 @@ class ConnectionsNotifier extends AsyncNotifier<List<PersonCard>> {
     }
   }
 
-  Future<void> refresh() async {
+  /// [rethrowOnError]: a pull-to-refresh passes true so the screen can say
+  /// the refresh failed; the list is kept either way.
+  Future<void> refresh({bool rethrowOnError = false}) async {
     try {
       final page = await ref.read(networkRepositoryProvider).listConnections();
       await ref.read(networkCacheProvider).putConnections(page.data);
       state = AsyncData(page.data); // stays on previous data → no flash
     } catch (_) {
       // Offline refresh: keep showing what we have.
+      if (rethrowOnError) rethrow;
     }
   }
 
@@ -324,12 +328,15 @@ class BlockedNotifier extends AsyncNotifier<List<PersonCard>> {
     return page.data;
   }
 
-  Future<void> refresh() async {
+  /// [rethrowOnError]: a pull-to-refresh passes true so the screen can say
+  /// the refresh failed; the list is kept either way.
+  Future<void> refresh({bool rethrowOnError = false}) async {
     try {
       final page = await ref.read(networkRepositoryProvider).listBlocks();
       state = AsyncData(page.data);
     } catch (_) {
       // Offline refresh: keep showing what we have.
+      if (rethrowOnError) rethrow;
     }
   }
 
@@ -384,7 +391,9 @@ class InvitationsNotifier extends AsyncNotifier<List<Invitation>> {
     return page.data;
   }
 
-  Future<void> refresh() async {
+  /// [rethrowOnError]: a pull-to-refresh passes true so the screen can say
+  /// the refresh failed; the list is kept either way.
+  Future<void> refresh({bool rethrowOnError = false}) async {
     try {
       final page = await ref
           .read(networkRepositoryProvider)
@@ -392,6 +401,7 @@ class InvitationsNotifier extends AsyncNotifier<List<Invitation>> {
       state = AsyncData(page.data);
     } catch (_) {
       // Keep showing what we have.
+      if (rethrowOnError) rethrow;
     }
   }
 
@@ -470,7 +480,9 @@ class SentInvitationsNotifier extends AsyncNotifier<List<Invitation>> {
     return page.data;
   }
 
-  Future<void> refresh() async {
+  /// [rethrowOnError]: a pull-to-refresh passes true so the screen can say
+  /// the refresh failed; the list is kept either way.
+  Future<void> refresh({bool rethrowOnError = false}) async {
     try {
       final page = await ref
           .read(networkRepositoryProvider)
@@ -478,6 +490,7 @@ class SentInvitationsNotifier extends AsyncNotifier<List<Invitation>> {
       state = AsyncData(page.data);
     } catch (_) {
       // Keep showing what we have.
+      if (rethrowOnError) rethrow;
     }
   }
 
@@ -494,7 +507,14 @@ class SentInvitationsNotifier extends AsyncNotifier<List<Invitation>> {
   /// profile (if open) flips to Pending. Throws on failure for the row's
   /// rollback + haptic.
   Future<void> send(String userId) async {
-    await ref.read(networkRepositoryProvider).sendInvitation(userId);
+    try {
+      await ref.read(networkRepositoryProvider).sendInvitation(userId);
+    } on ApiException catch (e) {
+      // A request to this person already exists (sent from another screen
+      // or device, or the card was stale): that is the state we wanted, so
+      // the row reads Pending and the suggestion goes, instead of an error.
+      if (e.detail != 'invitation_exists') rethrow;
+    }
     _patchRelationship(ref, userId, RelationshipState.pendingOutgoing);
     ref.read(suggestionsProvider.notifier).removeUser(userId);
     await refresh();
@@ -596,11 +616,17 @@ class SuggestionsNotifier extends AsyncNotifier<List<PersonCard>> {
   Future<List<PersonCard>> _fetch() async =>
       (await ref.read(networkRepositoryProvider).suggestions(limit: limit)).data;
 
-  Future<void> refresh() async {
+  /// [rethrowOnError]: a pull-to-refresh passes true so the screen can say
+  /// the refresh failed; the list is kept either way.
+  Future<void> refresh({bool rethrowOnError = false}) async {
     try {
       state = AsyncData(await _fetch()); // in place — no flash
     } catch (e, st) {
-      if (state.valueOrNull == null) state = AsyncError(e, st);
+      if (state.valueOrNull == null) {
+        state = AsyncError(e, st);
+      } else if (rethrowOnError) {
+        rethrow;
+      }
     }
   }
 

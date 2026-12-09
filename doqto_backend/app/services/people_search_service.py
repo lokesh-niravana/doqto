@@ -30,6 +30,8 @@ from sqlalchemy import and_, case, exists, func, literal, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.constants import (
+    COOLDOWN_IGNORED_DAYS,
+    COOLDOWN_WITHDRAWN_DAYS,
     SEARCH_DEGREE_BOOST_FIRST,
     SUGGEST_COLLEAGUE,
     SUGGEST_MUTUAL_CAP,
@@ -218,6 +220,29 @@ class PgTrgmPeopleSearch(PeopleSearchProvider):
                 ),
             )
         )
+        # A request of mine they ignored, or one I withdrew, keeps them out
+        # while the re-send cooldown runs: suggesting someone the viewer
+        # cannot invite yet only produces a "try again in N days" error (and
+        # an ignore is silent, so the card must not come straight back).
+        now = datetime.now(UTC)
+        cooling_down = exists(
+            select(ConnectionInvitation.id).where(
+                ConnectionInvitation.sender_id == viewer_id,
+                ConnectionInvitation.recipient_id == User.id,
+                or_(
+                    and_(
+                        ConnectionInvitation.status == InvitationStatus.IGNORED.value,
+                        ConnectionInvitation.responded_at
+                        >= now - timedelta(days=COOLDOWN_IGNORED_DAYS),
+                    ),
+                    and_(
+                        ConnectionInvitation.status == InvitationStatus.WITHDRAWN.value,
+                        ConnectionInvitation.responded_at
+                        >= now - timedelta(days=COOLDOWN_WITHDRAWN_DAYS),
+                    ),
+                ),
+            )
+        )
         dismissed = exists(
             select(SuggestionDismissal.user_id).where(
                 SuggestionDismissal.user_id == viewer_id,
@@ -268,7 +293,7 @@ class PgTrgmPeopleSearch(PeopleSearchProvider):
         stmt = (
             select(User, mutuals, reason)
             .outerjoin(UserPrivacySettings, UserPrivacySettings.user_id == User.id)
-            .where(*visible, ~pending, ~dismissed)
+            .where(*visible, ~pending, ~cooling_down, ~dismissed)
         )
         if viewer_fd:
             stmt = stmt.where(User.id.notin_(viewer_fd))

@@ -108,6 +108,15 @@ List<String> extractMentions(String text) {
   return out;
 }
 
+/// [text] with every `@[uuid]` token swapped for `@Name`, or `@someone` when
+/// [nameFor] can't name the id. Everything else is left as written: for
+/// one-line previews (chat list, drafts) that must never show a raw id.
+String resolveMentionTokens(String text, String? Function(String userId) nameFor) =>
+    text.replaceAllMapped(
+      mentionTokenPattern,
+      (m) => '@${nameFor(m.group(1)!.toLowerCase()) ?? 'someone'}',
+    );
+
 String _trimUrl(String raw) {
   var url = raw;
   // Trailing sentence punctuation is almost never part of the link.
@@ -334,7 +343,9 @@ String plainText(String text, {String Function(String userId)? nameFor}) {
         for (final n in inlines) {
           sb.write(switch (n) {
             TextNode(:final text) => text,
-            MentionNode(:final userId) => '@${nameFor?.call(userId) ?? userId}',
+            // Never the raw id: with no resolver (or an unknown user) the
+            // mention reads "@someone".
+            MentionNode(:final userId) => '@${nameFor?.call(userId) ?? 'someone'}',
             LinkNode(:final text) => text,
             PhoneNode(:final text) => text,
           });

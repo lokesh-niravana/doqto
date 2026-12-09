@@ -8,6 +8,7 @@ const groups = [
       { label: "Security", href: `/#${SECTION_IDS.security}` },
       { label: "How it works", href: `/#${SECTION_IDS.howItWorks}` },
       { label: "HIPAA texting guide", href: "/hipaa-compliant-texting" },
+      { label: "BAA guide", href: "/hipaa-business-associate-agreement" },
       { label: "App Store", href: STORE_LINKS.appStore },
       { label: "Google Play", href: STORE_LINKS.googlePlay },
     ],

@@ -184,7 +184,11 @@ export default function HipaaTextingGuide() {
               covers services that only carry data without keeping it (the
               postal service, a phone carrier&apos;s network), is narrow, and
               HHS has said it does not extend to services that store PHI.
-              No BAA, no PHI, however good the encryption.
+              No BAA, no PHI, however good the encryption. Our{" "}
+              <a href="/hipaa-business-associate-agreement" className={a}>
+                guide to business associates and BAAs
+              </a>{" "}
+              covers what the agreement must contain.
             </p>
           </section>
 

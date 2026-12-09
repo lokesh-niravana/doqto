@@ -171,6 +171,13 @@ export default function HIPAAPage() {
               <a href="/baa" className="text-primary hover:underline">
                 BAA page
               </a>
+              . For what a BAA must contain and who needs one, see our{" "}
+              <a
+                href="/hipaa-business-associate-agreement"
+                className="text-primary hover:underline"
+              >
+                guide to business associates
+              </a>
               .
             </p>
             <p className="text-ink-soft leading-relaxed mb-4">

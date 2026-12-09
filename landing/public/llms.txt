@@ -15,6 +15,7 @@ Key facts:
 - [Home](https://www.doqto.ai/): what Doqto does and who it is for
 - [HIPAA Compliance](https://www.doqto.ai/hipaa): safeguards in place today and what is still in progress
 - [HIPAA-compliant texting guide](https://www.doqto.ai/hipaa-compliant-texting): what HIPAA requires of clinician texting, why SMS and consumer apps fall short, and a checklist for choosing a secure messaging app
+- [Business associates and BAAs guide](https://www.doqto.ai/hipaa-business-associate-agreement): who counts as a HIPAA business associate, what a Business Associate Agreement must contain, and what business associates are liable for
 - [Support](https://www.doqto.ai/support): contact details and answers about sign-in, NPI verification and notifications
 - [Delete your account](https://www.doqto.ai/delete-account): how to delete an account and what is kept
 
